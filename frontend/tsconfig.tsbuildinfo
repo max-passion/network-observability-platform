@@ -1,0 +1,1 @@
+{"root":["./src/main.tsx","./src/components/dashboard.tsx","./src/components/hosttable.tsx","./src/components/latencychart.tsx","./src/components/packetlosschart.tsx","./src/pages/dashboardpage.tsx","./src/pages/hostdetailpage.tsx","./src/pages/loginpage.tsx","./src/services/api.ts"],"version":"5.9.3"}

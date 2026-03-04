@@ -1,0 +1,31 @@
+services:
+  backend:
+    build: .
+    container_name: network-observability-backend
+    ports:
+      - "8000:8000"
+    environment:
+      TELEGRAM_BOT_TOKEN: ""
+      TELEGRAM_CHAT_ID: ""
+      DISCORD_WEBHOOK_URL: ""
+      SMTP_HOST: ""
+      SMTP_PORT: "587"
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      SMTP_TO: ""
+    volumes:
+      - ./backend:/app/backend
+
+  frontend:
+    image: node:20
+    container_name: network-observability-frontend
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5175"
+    ports:
+      - "5175:5175"
+    environment:
+      VITE_API_BASE: http://localhost:8000
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend

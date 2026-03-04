@@ -1,0 +1,7 @@
+backend_url: http://localhost:8000/api/metrics/agent-report
+agent_id: edge-agent-1
+host_name: edge-node-1
+interval_seconds: 5
+ping_targets:
+  - 8.8.8.8
+  - 1.1.1.1
